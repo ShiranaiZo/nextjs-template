@@ -1,7 +1,8 @@
-import qs from "qs";
 import { getMetadata} from "@/lib/utils";
 import { Metadata, Viewport } from "next";
 import { getSEOData } from "@/data/loaders";
+import HomeSectionHero from "@/components/home/HomeSectionHero";
+import HomeSectionPreviewProductCategory from "@/components/home/HomeSectionPreviewProductCategory";
 
 // Don't remove
     export async function generateMetadata(): Promise<Metadata> {
@@ -19,8 +20,9 @@ import { getSEOData } from "@/data/loaders";
 
 export default async function Home() {
     return (
-        <main>
-            {/* <HeroSection /> */}
-        </main>
+        <>
+            <HomeSectionHero />
+            <HomeSectionPreviewProductCategory />
+        </>
     );
 }

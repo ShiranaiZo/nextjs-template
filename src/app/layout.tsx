@@ -5,6 +5,8 @@ import { getApiMedia, getBaseAppUrl, parseViewportString } from "@/lib/utils";
 import { BrandType, SeoType } from "@/lib/types";
 import { headers } from "next/headers";
 import { dummyHeaders } from "@/lib/dummy/headers";
+import { Footer } from "@/components/layouts/Footer";
+import { Header } from "@/components/layouts/Header";
 
 export async function generateMetadata(): Promise<Metadata> {
     const brandData = await getBrandData();
@@ -27,9 +29,9 @@ export default async function RootLayout({
     return (
         <html lang="en">
             <body className=''>
-                {/* <Header data={brandData} /> */}
+                <Header brandData={brandData} />
                 {children}
-                {/* <Footer data={brandData} /> */}
+                <Footer brandData={brandData} />
             </body>
         </html>
     );

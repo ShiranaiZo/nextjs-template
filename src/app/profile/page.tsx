@@ -1,13 +1,30 @@
-import qs from "qs";
-import { HeroSection } from "@/components/custom/HeroSection";
-import { getApiMedia, parseViewportString} from "@/lib/utils";
+import { getMetadata} from "@/lib/utils";
 import { Metadata, Viewport } from "next";
 import { getSEOData } from "@/data/loaders";
+import ProfileSectionAbout from "@/components/profile/ProfileSectionAbout";
+import ProfileSectionMilestone from "@/components/profile/ProfileSectionMilestone";
+import ProfileSectionProduction from "@/components/profile/ProfileSectionProduction";
+
+// Don't remove
+    export async function generateMetadata(): Promise<Metadata> {
+        const seoData = await getSEOData('home');
+
+        return getMetadata(seoData, 'seo');
+    }
+
+    export async function generateViewport(): Promise<Viewport> {
+        const seoData = await getSEOData('home');
+
+        return getMetadata(seoData, 'viewport');
+    }
+// -----------
 
 export default async function Profile() {
     return (
-        <main>
-            {/* <HeroSection data={blocks[0]} /> */}
-        </main>
+        <>
+            <ProfileSectionAbout />
+            <ProfileSectionMilestone />
+            <ProfileSectionProduction />
+        </>
     );
 }

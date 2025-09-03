@@ -1,14 +1,26 @@
 import qs from "qs";
-import { HeroSection } from "@/components/custom/HeroSection";
-import { getHomePage } from "@/data/loaders";
+import { getMetadata} from "@/lib/utils";
+import { Metadata, Viewport } from "next";
+import { getSEOData } from "@/data/loaders";
+
+// Don't remove
+    export async function generateMetadata(): Promise<Metadata> {
+        const seoData = await getSEOData('home');
+
+        return getMetadata(seoData, 'seo');
+    }
+
+    export async function generateViewport(): Promise<Viewport> {
+        const seoData = await getSEOData('home');
+
+        return getMetadata(seoData, 'viewport');
+    }
+// -----------
 
 export default async function Home() {
-    const strapiData = await getHomePage();
-    
-    const { title, description, blocks } = strapiData.data;
     return (
         <main>
-        <HeroSection data={blocks[0]} />
+            {/* <HeroSection /> */}
         </main>
     );
 }
